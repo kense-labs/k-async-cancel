@@ -2,6 +2,12 @@
 
 All notable changes to `k-async-cancel` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `reset`, `cancel_tree`, `status_of`, `is_cancelled`, `is_done`, `next_deadline`, and `active_count` to `async_cancel`.
+- Expanded E2E tests and verification model coverage for deadline queries, tree reuse, and status inspection.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

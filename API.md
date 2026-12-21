@@ -1,16 +1,21 @@
-# 取消与截止时间接口草案
+# async_cancel API
 
-建议导入名为 `async_cancel`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `async_cancel`
 
-```text
-child(parent)
-cancel(reason)
-done()
-```
+## Types
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 任务与调度事件，首个夹具使用「父任务取消两次并使子任务同时完成」 |
-| 成功 | 返回完成或取消结果，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。取消竞争后不得重复通知 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `struct Tree` — Cooperative cancellation and deadline tree (up to 256 nodes).
+
+## Functions
+
+- `reset(t: Tree&)` — Reset the tree to empty for reuse.
+- `child(t: Tree&, parent: i64, deadline: i64) -> i64` — Add a child node under `parent` (`-1` for root) with optional positive `deadline`. Returns node index or `-1`.
+- `finish(t: Tree&, i: i64, cancel: bool) -> bool` — Transition node `i` to completed (`1`) or cancelled (`2`). Cancelling propagates to all active descendants.
+- `cancel_tree(t: Tree&, i: i64) -> bool` — Cancel node `i` and all active descendants.
+- `expire(t: Tree&, now: i64)` — Cancel all active nodes whose positive deadline is `<= now` (and their descendants).
+- `take(t: Tree&, i: i64) -> i64` — Consume the one-shot terminal notification (`1` completed, `2` cancelled, `0` if pending or already consumed).
+- `status_of(t: Tree&, i: i64) -> i64` — Query node status (`0` active, `1` completed, `2` cancelled, `-1` invalid).
+- `is_cancelled(t: Tree&, i: i64) -> bool` — Return `true` if node `i` is cancelled.
+- `is_done(t: Tree&, i: i64) -> bool` — Return `true` if node `i` has reached a terminal state.
+- `next_deadline(t: Tree&) -> i64` — Return the earliest positive deadline among active nodes, or `0` if none.
+- `active_count(t: Tree&) -> i64` — Return the number of active nodes.
