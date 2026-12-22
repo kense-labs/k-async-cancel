@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `31eaf2bdfaa49f11211823de25fb1c05544e3fd2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2fc358259a783ce23169edbb1acf4be108cbc702`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为协作式取消树，支持截止时间、完成和一次性终态通知。由单一事件循环驱动，最多 256 个节点。
-- [独立判据及枚举](model.k) 生成 256 个观察值，期望为真的有 156 个，为假的有 100 个。
+- [独立判据及枚举](model.k) 生成 257 个观察值，期望为真的有 157 个，为假的有 100 个。
 - 输入边界为父子各有完成、取消两个操作，枚举长度 4 的全部序列，检查首个终态保留。
-- 契约文件 SHA-256 为 `a12ff9218c7db1aa81d73b04d54e723cfdf0274ee4b328ad0d925f23f4db480f`。
+- 契约文件 SHA-256 为 `a8f4533a22dea83943a25b607cc5f135d8e1713a18a9eb1d0f2b9ca206cd0b4b`。
 
 ## 结果
 
 ```text
-states: 511 generated, 256 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=255 Evaluate=255
-VERDICT: PASS
 states: 513 generated, 257 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=256 Evaluate=256
+VERDICT: PASS
+states: 515 generated, 258 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=257 Evaluate=257
 VERDICT: PASS
 ```
 
